@@ -1,7 +1,11 @@
+"use client";
+
+import { useState } from "react";
 import SectionTitle from "./SectionTitle";
 
 interface Project {
   title: string;
+  art: number;
   description: string;
   tech: string[];
   github?: string;
@@ -9,8 +13,41 @@ interface Project {
 }
 
 const projects: Project[] = [
+  {
+    title: "AI Repo Analyzer",
+    art: 4,
+    description:
+      "AI-powered GitHub repository analysis that translates codebases into structured engineering insights, helping developers understand architecture, code quality, and scalability.",
+    tech: ["Next.js", "TypeScript", "Groq", "GitHub API"],
+    live: "/repoAnalyzer",
+  },
+  {
+    title: "AI Product Spider",
+    art: 5,
+    description:
+      "AI-powered product discovery across e-commerce platforms, using natural-language queries and relevance ranking to surface matching products and direct shopping links.",
+    tech: ["Next.js", "TypeScript", "Groq", "Serper API", "RapidAPI"],
+    live: "/productSpider",
+  },
+  {
+    title: "Arbitrage Scanner",
+    art: 6,
+    description:
+      "Real-time arbitrage scanner that detects price discrepancies and surfaces potential opportunities, with live WebSocket feeds, scoring logic, and an authentication gate.",
+    tech: ["Next.js", "TypeScript", "WebSockets", "REST APIs"],
+    live: "/arbScanner",
+  },
+  {
+    title: "posfyi",
+    art: 7,
+    description:
+      "A full-stack payments platform designed to let retail merchants accept UPI, NFC and card payments on Android devices without dedicated POS hardware.",
+    tech: ["Next.js", "React Native", "TypeScript", "Razorpay", "Node.js"],
+    live: "https://posfyi.com",
+  },
    {
     title: "Tata Consultancy Services",
+    art: 0,
     description:
       "Worked across 4 client applications spanning React Native, React.js, Next.js, and Flutter — delivering production features end-to-end from Figma handoff to API integration, release, and QA across Agile sprints.",
     tech: ["React Native", "React.js", "Next.js", "TypeScript", "Zustand", "REST APIs"],
@@ -18,6 +55,7 @@ const projects: Project[] = [
   },
   {
     title: "PlanIt Travel Planner",
+    art: 1,
     description:
       "CLI-based route-optimisation tool using Google Maps Directions and Distance Matrix APIs to generate time- and budget-aware travel itineraries, surfaced as prioritised to-do lists with cost estimates.",
     tech: ["Python", "Google Maps API"],
@@ -25,6 +63,7 @@ const projects: Project[] = [
   },
   {
     title: "Personal Portfolio",
+    art: 2,
     description:
       "Dark-mode personal portfolio at harshitanand.in built with Next.js 14 and TypeScript, featuring dedicated sections for projects, skills, and contact with a fully responsive mobile-first layout and zero-downtime continuous deployment.",
     tech: ["Next.js 14", "TypeScript", "Tailwind CSS", "Vercel"],
@@ -32,6 +71,7 @@ const projects: Project[] = [
   },
   {
     title: "Learnerula",
+    art: 3,
     description:
       "Adaptive e-learning platform with a Word Spin vocabulary game featuring user-segmentation logic that dynamically adjusts content difficulty based on learner proficiency scores. Built exclusively with native React Native components to minimise bundle size.",
     tech: ["React Native", "JavaScript", "REST APIs"],
@@ -39,116 +79,71 @@ const projects: Project[] = [
   },
 ];
 
-function FolderIcon() {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width="40"
-      height="40"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="#64ffda"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
-    </svg>
-  );
-}
+const filters = ["All", "AI", "Mobile", "Web", "Python"] as const;
+type Filter = (typeof filters)[number];
 
-function GitHubIcon() {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width="18"
-      height="18"
-      viewBox="0 0 24 24"
-      fill="currentColor"
-    >
-      <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
-    </svg>
-  );
-}
-
-function ExternalIcon() {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width="18"
-      height="18"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-      <polyline points="15 3 21 3 21 9" />
-      <line x1="10" y1="14" x2="21" y2="3" />
-    </svg>
-  );
+function matchesFilter(project: Project, filter: Filter) {
+  if (filter === "All") return true;
+  if (filter === "AI") return project.tech.includes("Groq");
+  if (filter === "Mobile") return project.tech.includes("React Native");
+  if (filter === "Web") return project.tech.some((tech) => tech.startsWith("Next.js") || tech === "React.js");
+  return project.tech.includes("Python");
 }
 
 export default function Projects() {
+  const [filter, setFilter] = useState<Filter>("All");
+  const visible = projects.filter((project) => matchesFilter(project, filter));
+
   return (
-    <section id="projects" className="py-20">
+    <section id="projects" className="portfolio-section">
       <SectionTitle num="02" title="Things I've built" />
-
-      <div className="grid sm:grid-cols-2 gap-4">
-        {projects.map((project) => (
-          <div
-            key={project.title}
-            className="bg-[#112240] border border-[#1e2535] rounded-lg p-6 flex flex-col gap-4 hover:-translate-y-1 hover:border-[#64ffda]/30 transition-all duration-200 group"
-          >
-            <div className="flex justify-between items-start">
-              <FolderIcon />
-              <div className="flex gap-3 text-[#8892b0]">
-                {project.github && (
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-[#64ffda] transition-colors"
-                  >
-                    <GitHubIcon />
-                  </a>
-                )}
-                {project.live && (
-                  <a
-                    href={project.live}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-[#64ffda] transition-colors"
-                  >
-                    <ExternalIcon />
-                  </a>
-                )}
-              </div>
-            </div>
-
-            <div className="flex-1">
-              <h4 className="text-[#ccd6f6] font-medium text-base mb-2 group-hover:text-[#64ffda] transition-colors">
-                {project.title}
-              </h4>
-              <p className="text-[#8892b0] text-sm leading-relaxed">
-                {project.description}
-              </p>
-            </div>
-
-            <div className="flex flex-wrap gap-2">
-              {project.tech.map((t) => (
-                <span
-                  key={t}
-                  className="font-mono text-[11px] text-[#64ffda] bg-[#64ffda]/10 px-2 py-1 rounded"
-                >
-                  {t}
-                </span>
-              ))}
-            </div>
-          </div>
+      <div className="project-filters" role="group" aria-label="Filter projects">
+        {filters.map((name) => (
+          <button key={name} type="button" className={filter === name ? "filter-active" : ""}
+            onClick={() => setFilter(name)} aria-pressed={filter === name}>
+            {name}
+          </button>
         ))}
+        <span className="filter-count" aria-live="polite">{visible.length} {visible.length === 1 ? "project" : "projects"}</span>
+      </div>
+      <div className="project-grid">
+        {visible.map((project) => {
+          const art = project.art;
+          return (
+            <article key={project.title} className="project-card">
+              <div className={`project-art project-art-${art}`} aria-hidden="true">
+                {art === 0 && <div className="project-visual visual-app"><i /><i /><i /><i /></div>}
+                {art === 1 && <div className="project-visual visual-map"><i /><i /><i /><i /></div>}
+                {art === 2 && <div className="project-visual visual-web"><i /><i /><i /></div>}
+                {art === 3 && <div className="project-visual visual-wheel"><i /><i /><i /></div>}
+                {art === 4 && <div className="project-visual visual-repo"><i /><i /><i /><i /></div>}
+                {art === 5 && <div className="project-visual visual-spider"><i /><i /><i /><i /></div>}
+                {art === 6 && <div className="project-visual visual-arb"><i /><i /><i /><i /><i /></div>}
+                {art === 7 && <div className="project-visual visual-pos"><i /><i /><i /></div>}
+              </div>
+              <div className="project-body">
+                <div className="project-title-row">
+                  <h3>{project.title}</h3>
+                  <div className="project-links">
+                    {project.github && (
+                      <a href={project.github} target="_blank" rel="noopener noreferrer" aria-label={`${project.title} on GitHub`}>GitHub <span aria-hidden="true">↗</span></a>
+                    )}
+                    {project.live && (
+                      <a href={project.live} target={project.live.startsWith("https://") ? "_blank" : undefined} rel={project.live.startsWith("https://") ? "noopener noreferrer" : undefined} aria-label={`Visit ${project.title}`}>Live <span aria-hidden="true">↗</span></a>
+                    )}
+                  </div>
+                </div>
+                <p>{project.description}</p>
+                <ul className="tag-list" aria-label="Technologies">
+                  {project.tech.map((tech) => <li key={tech}>{tech}</li>)}
+                </ul>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+      <div className="projects-more">
+        <a href="/projects" className="button button-secondary">View all projects <span aria-hidden="true">→</span></a>
       </div>
     </section>
   );

@@ -19,30 +19,20 @@ const skillGroups = [
   },
 ];
 
+const symbols = ["{ }", "◫", "⇄", "⌘"];
+
 export default function Skills() {
   return (
-    <section id="skills" className="py-20">
+    <section id="skills" className="portfolio-section">
       <SectionTitle num="03" title="Skills & tools" />
-
-      <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        {skillGroups.map((group) => (
-          <div
-            key={group.category}
-            className="bg-[#112240] border border-[#1e2535] rounded-lg p-5 hover:border-[#64ffda]/30 transition-colors"
-          >
-            <h4 className="font-mono text-xs text-[#64ffda] mb-4">
-              {group.category}
-            </h4>
-            <div className="flex flex-wrap gap-2">
-              {group.skills.map((skill) => (
-                <span
-                  key={skill}
-                  className="text-xs text-[#8892b0] bg-[#0d0f14] px-2.5 py-1 rounded border border-[#1e2535]"
-                >
-                  {skill}
-                </span>
-              ))}
-            </div>
+      <div className="skills-grid">
+        {skillGroups.map((group, index) => (
+          <div key={group.category} className="skill-card">
+            <span className="skill-symbol" aria-hidden="true">{symbols[index]}</span>
+            <h3>{group.category.replace("// ", "")}</h3>
+            <ul className="tag-list">
+              {group.skills.map((skill) => <li key={skill}>{skill}</li>)}
+            </ul>
           </div>
         ))}
       </div>

@@ -8,16 +8,17 @@ import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
-    <main className="bg-[#0d0f14] min-h-screen">
+    <div className="portfolio">
+      <a className="skip-link" href="#main-content">Skip to content</a>
       <Navbar />
-      <div className="max-w-[860px] mx-auto px-6 md:px-12">
+      <main className="portfolio-shell" id="main-content">
         <Hero />
         <About />
         <Projects />
         <Skills />
         <Contact />
-      </div>
+      </main>
       <Footer />
-    </main>
+    </div>
   );
 }

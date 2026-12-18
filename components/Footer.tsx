@@ -1,10 +1,10 @@
 export default function Footer() {
   return (
-    <footer className="text-center py-8 border-t border-[#1e2535]">
-      <p className="font-mono text-xs text-[#4a5568]">
-        Designed &amp; built by{" "}
-        <span className="text-[#64ffda]">Harshit</span> · {new Date().getFullYear()}
-      </p>
+    <footer className="portfolio-footer">
+      <div className="footer-inner">
+        <p>Designed &amp; built by <span>Harshit</span> · {new Date().getFullYear()}</p>
+        <a href="#main-content">Back to top <span aria-hidden="true">↑</span></a>
+      </div>
     </footer>
   );
 }

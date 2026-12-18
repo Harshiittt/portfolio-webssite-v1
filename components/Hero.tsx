@@ -1,38 +1,40 @@
 export default function Hero() {
   return (
-    <section className="flex flex-col justify-center min-h-[90vh] py-20">
-      <p className="font-mono text-[#64ffda] text-sm mb-4">Hi, my name is</p>
-
-      <h1 className="text-5xl md:text-7xl font-medium text-[#ccd6f6] leading-tight">
-        Harshit.
-      </h1>
-
-      <h2 className="text-3xl md:text-5xl font-medium text-[#8892b0] mt-2 mb-6">
-        I build things for the web &amp; mobile.
-        <span className="blink text-[#64ffda]">_</span>
-      </h2>
-
-      <p className="text-[#8892b0] text-base leading-relaxed max-w-[520px] mb-10">
-        I'm a software engineer at{" "}
-        <span className="text-[#64ffda]">Tata Consultancy Services</span>{" "}
-        specializing in frontend development — shipping production mobile and web
-        experiences with React Native, Next.js, and TypeScript.
-      </p>
-
-      <div className="flex gap-4">
-        <a
-          href="#projects"
-          className="font-mono text-sm text-[#64ffda] border border-[#64ffda] rounded px-6 py-3 hover:bg-[#64ffda]/10 transition-colors"
-        >
-          Check out my work →
-        </a>
-        <a
-          href="#contact"
-          className="font-mono text-sm text-[#8892b0] border border-[#1e2535] rounded px-6 py-3 hover:border-[#64ffda] hover:text-[#64ffda] transition-colors"
-        >
-          Get in touch
-        </a>
+    <section className="hero" aria-labelledby="hero-heading">
+      <div className="hero-copy">
+        <p className="hero-intro"><span aria-hidden="true" />Hi, my name is</p>
+        <h1 id="hero-heading">Harshit<span>.</span></h1>
+        <h2>I build things for<br className="hero-line-break" /> the web &amp; mobile.</h2>
+        <p className="hero-description">
+          I&apos;m a software engineer at{" "}
+          <span className="inline-highlight">Tata Consultancy Services</span>{" "}
+          specializing in frontend development — shipping production mobile and web
+          experiences with React Native, Next.js, and TypeScript.
+        </p>
+        <div className="hero-actions">
+          <a href="#projects" className="button button-primary">
+            Check out my work <span aria-hidden="true">↗</span>
+          </a>
+          <a href="#contact" className="button button-secondary">Get in touch <span aria-hidden="true">→</span></a>
+        </div>
       </div>
+      <div className="hero-art" aria-hidden="true">
+        <div className="art-grid" />
+        <div className="art-orbit orbit-one" />
+        <div className="art-orbit orbit-two" />
+        <div className="art-orbit orbit-three" />
+        <div className="art-glow" />
+        <div className="art-monogram">H<span>.</span></div>
+        <span className="art-corner corner-tl" />
+        <span className="art-corner corner-tr" />
+        <span className="art-corner corner-bl" />
+        <span className="art-corner corner-br" />
+        <div className="art-horizontal" />
+        <div className="art-vertical" />
+        <div className="art-node node-one" />
+        <div className="art-node node-two" />
+      </div>
+      <a className="hero-scroll" href="#about" aria-label="Scroll to About me"><span aria-hidden="true">↓</span> About me</a>
     </section>
   );
 }
