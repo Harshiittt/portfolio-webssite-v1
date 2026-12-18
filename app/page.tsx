@@ -1,10 +1,12 @@
-import Navbar from "@/components/Navbar";
-import Hero from "@/components/Hero";
-import About from "@/components/About";
-import Projects from "@/components/Projects";
-import Skills from "@/components/Skills";
-import Contact from "@/components/Contact";
-import Footer from "@/components/Footer";
+import Navbar from "@/components/PortfolioSections/Navbar";
+import Hero from "@/components/PortfolioSections/Hero";
+import About from "@/components/PortfolioSections/About";
+import Projects from "@/components/PortfolioSections/Projects";
+import Contact from "@/components/Contact/Contact";
+import Footer from "@/components/PortfolioSections/Footer";
+import Metrics from "@/components/Metrics/Metrics";
+import ProjectsAccordion from "@/components/ProjectsAccordion/ProjectsAccordion";
+import Skills from "@/components/Skills/Skills";
 
 export default function Home() {
   return (
@@ -14,7 +16,8 @@ export default function Home() {
       <main className="portfolio-shell" id="main-content">
         <Hero />
         <About />
-        <Projects />
+        <Metrics />
+        <ProjectsAccordion />
         <Skills />
         <Contact />
       </main>

@@ -57,9 +57,9 @@ const projects: Project[] = [
     title: "PlanIt Travel Planner",
     art: 1,
     description:
-      "CLI-based route-optimisation tool using Google Maps Directions and Distance Matrix APIs to generate time- and budget-aware travel itineraries, surfaced as prioritised to-do lists with cost estimates.",
-    tech: ["Python", "Google Maps API"],
-    github: "https://github.com",
+      "AI-powered product search engine that aggregates results from multiple e-commerce platforms, utilizing a custom-built web scraper and Groq LLM for natural language query understanding and relevance ranking. Currently in development with a scaffold page live.",
+    tech: ["Next.js", "TypeScript", "REST APIs", "Groq", "Web Scraping", "Google Shopping API"],
+    live: "https://harshitanand.in/productSpider",
   },
   {
     title: "Personal Portfolio",
