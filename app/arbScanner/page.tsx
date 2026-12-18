@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Navbar from "@/components/PortfolioSections/Navbar";
+import Navbar from "@/components/Navbar";
 import ArbDashboard from "@/components/ArbDashboard/ArbDashboard";
 
 export const metadata: Metadata = {

@@ -135,9 +135,9 @@ export default function Navbar() {
           </div>
           <a href="https://posfyi.com" target="_blank" rel="noopener noreferrer"
             className="nav-posfyi" onClick={closeNavigation}>posfyi <span aria-hidden="true">↗</span></a>
-          <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="nav-resume">
+          {/* <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="nav-resume">
             resume <span aria-hidden="true">↗</span>
-          </a>
+          </a> */}
         </div>
       </nav>
       <div className="scroll-progress" style={{ width: `${progress}%` }} aria-hidden="true" />

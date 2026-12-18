@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Navbar from "@/components/PortfolioSections/Navbar";
+import Navbar from "@/components/Navbar";
 import ProductSpiderPage from "@/components/ProductSpider/ProductSpider";
 
 export const metadata: Metadata = {

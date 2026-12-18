@@ -26,13 +26,13 @@ export default function Contact() {
             Say Hello <span aria-hidden="true">↗</span>
           </a>
           <div className="social-links">
-            {links.map((link) => (
+            {/* {links.map((link) => (
               <a key={link.label} href={link.href}
                 target={link.href.startsWith("http") ? "_blank" : undefined}
                 rel="noopener noreferrer">
                 {link.label}<span aria-hidden="true">↗</span>
               </a>
-            ))}
+            ))} */}
           </div>
         </div>
       </div>
